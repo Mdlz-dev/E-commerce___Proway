@@ -1,0 +1,57 @@
+<div class="admin-container">
+  <h1>Administration des Produits</h1>
+
+  <!-- Formulaire d'ajout/modification -->
+  <mat-grid-list cols="1" rowHeight="600px">
+    <mat-grid-tile>
+      <div class="form-container">
+        <h2>{{ editMode ? 'Modifier le produit' : 'Ajouter un nouveau produit' }}</h2>
+        
+        <mat-form-field appearance="outline">
+          <mat-label>ID Produit</mat-label>
+          <input matInput type="number" [(ngModel)]="editMode ? selectedProduct!.produit_details_produit_id : newProduct.produit_details_produit_id">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Quantité</mat-label>
+          <input matInput type="number" [(ngModel)]="editMode ? selectedProduct!.produit_details_qte : newProduct.produit_details_qte">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Prix Unitaire</mat-label>
+          <input matInput type="number" [(ngModel)]="editMode ? selectedProduct!.produit_details_prix_unitaire : newProduct.produit_details_prix_unitaire">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>URL Image</mat-label>
+          <input matInput [(ngModel)]="editMode ? selectedProduct!.produit__details_img : newProduct.produit__details_img">
+        </mat-form-field>
+
+        <div class="button-group">
+          <button mat-raised-button color="primary" (click)="editMode ? updateProduct() : addProduct()">
+            {{ editMode ? 'Mettre à jour' : 'Ajouter' }}
+          </button>
+          <button mat-raised-button *ngIf="editMode" (click)="cancelEdit()">Annuler</button>
+        </div>
+      </div>
+    </mat-grid-tile>
+  </mat-grid-list>
+
+  <!-- Liste des produits -->
+  <h2>Liste des Produits</h2>
+  <div class="products-grid">
+    <mat-grid-list cols="3" rowHeight="300px" gutterSize="20px">
+      <mat-grid-tile *ngFor="let product of products">
+        <div class="product-card">
+          <img [src]="product.produit__details_img || 'assets/default-product.jpg'" alt="Produit">
+          <h3>Produit #{{ product.produit_details_produit_id }}</h3>
+          <p>Quantité: {{ product.produit_details_qte }}</p>
+          <p>Prix: {{ product.produit_details_prix_unitaire }} €</p>
+          <button mat-raised-button color="accent" (click)="editProduct(product)">
+            <mat-icon>edit</mat-icon> Modifier
+          </button>
+        </div>
+      </mat-grid-tile>
+    </mat-grid-list>
+  </div>
+</div>

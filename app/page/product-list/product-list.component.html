@@ -1,0 +1,39 @@
+<div class="product-list-container">
+  <mat-toolbar color="primary">
+    <span>Catalogue de Produits</span>
+    <span class="spacer"></span>
+    <button mat-raised-button (click)="goToCart()">
+      <mat-icon>shopping_cart</mat-icon>
+      Panier ({{ cart.length }})
+    </button>
+  </mat-toolbar>
+
+  <div class="products-container">
+    <mat-grid-list cols="3" rowHeight="400px" gutterSize="20px">
+      <mat-grid-tile *ngFor="let product of products">
+        <div class="product-card">
+          <div class="product-image">
+            <img [src]="product.produit__details_img || 'assets/default-product.jpg'" alt="Produit">
+          </div>
+          <div class="product-info">
+            <h3>Produit #{{ product.produit_details_produit_id }}</h3>
+            <p class="stock">Stock: {{ product.produit_details_qte }} unités</p>
+            <p class="price">{{ product.produit_details_prix_unitaire }} €</p>
+            <button 
+              mat-raised-button 
+              color="primary" 
+              (click)="addToCart(product)"
+              [disabled]="product.produit_details_qte === 0">
+              <mat-icon>add_shopping_cart</mat-icon>
+              {{ product.produit_details_qte > 0 ? 'Ajouter au panier' : 'Rupture de stock' }}
+            </button>
+          </div>
+        </div>
+      </mat-grid-tile>
+    </mat-grid-list>
+
+    <div *ngIf="products.length === 0" class="no-products">
+      <p>Aucun produit disponible pour le moment.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+.toolbar{
+  display: flex;
+  justify-content:space-between;
+   span{
+     .menu{
+       margin-right: 10px;
+       cursor:pointer;
+       }
+     input{
+       font-size: 20px;
+     }
+    } 
+  }
+.content{
+  height:max-content;
+  width: 100%;
+  display:flex; 
+  flex-wrap:wrap;
+  padding: 60px;
+  overflow-y: scroll;
+  .produit{
+    height:200px;
+    width: 200px;
+    border: 1px solid rgba(255,0,0,384);
+    margin-right: 50px;
+    margin-bottom: 50px;
+    border-radius: 5px;
+    .entete{
+      height: 50px;
+      text-align: center;
+      background-color: aquamarine;
+    }
+    .img{
+      height: 100px;
+    }
+    .bas{
+      height: 50px;
+      background-color: aquamarine; 
+      text-align: center;
+    }
+  }
+  .produit:hover{
+    background-color:  rgba(255,0,0,0296);
+    //animation: colorchange
+    //animation: colorchange
+    transition: background 3s;  
+  }
+}
+

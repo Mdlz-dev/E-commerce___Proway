@@ -1,0 +1,67 @@
+<div class="cart-container">
+  <mat-toolbar color="primary">
+    <button mat-icon-button (click)="continueShopping()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <span>Mon Panier</span>
+  </mat-toolbar>
+
+  <div class="cart-content">
+    <div *ngIf="cart.length === 0" class="empty-cart">
+      <mat-icon>shopping_cart</mat-icon>
+      <h2>Votre panier est vide</h2>
+      <button mat-raised-button color="primary" (click)="continueShopping()">
+        Continuer mes achats
+      </button>
+    </div>
+
+    <div *ngIf="cart.length > 0" class="cart-items">
+      <div class="item-card" *ngFor="let item of cart">
+        <div class="item-image">
+          <img [src]="item.produit__details_img || 'assets/default-product.jpg'" alt="Produit">
+        </div>
+        <div class="item-details">
+          <h3>Produit #{{ item.produit_details_produit_id }}</h3>
+          <p class="item-price">{{ item.produit_details_prix_unitaire }} € / unité</p>
+        </div>
+        <div class="item-quantity">
+          <button mat-icon-button (click)="updateQuantity(item, -1)">
+            <mat-icon>remove</mat-icon>
+          </button>
+          <span class="quantity">{{ item.quantity }}</span>
+          <button mat-icon-button (click)="updateQuantity(item, 1)">
+            <mat-icon>add</mat-icon>
+          </button>
+        </div>
+        <div class="item-total">
+          <p>{{ (item.produit_details_prix_unitaire * item.quantity).toFixed(2) }} €</p>
+        </div>
+        <div class="item-actions">
+          <button mat-icon-button color="warn" (click)="removeItem(item)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </div>
+
+      <div class="cart-summary">
+        <div class="summary-content">
+          <h2>Récapitulatif</h2>
+          <div class="summary-line">
+            <span>Sous-total:</span>
+            <span>{{ total.toFixed(2) }} €</span>
+          </div>
+          <div class="summary-line total-line">
+            <span>Total:</span>
+            <span>{{ total.toFixed(2) }} €</span>
+          </div>
+          <button mat-raised-button color="primary" class="checkout-btn" (click)="checkout()">
+            Valider la commande
+          </button>
+          <button mat-button color="warn" (click)="clearCart()">
+            Vider le panier
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
