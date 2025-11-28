@@ -1,0 +1,29 @@
+<mat-toolbar  class="toolbar" color="primary">
+ <span>
+  <span class="menu">acceuil</span>
+  <span class="menu">Mes produits</span>
+  <span class="menu">mes achats</span>
+  <span class="menu"> profil</span>
+</span>
+
+<span>
+  <mat-icon>search</mat-icon>
+  <input class="recherche" type="text" placeholder="rechercher"> 
+</span>
+</mat-toolbar>
+
+<div class="content"> 
+  <div class="produit" *ngFor="let row of this.produits "> 
+     <div class="entete"> 
+       <h5> nom de produit</h5>
+       <h5> catégorie</h5> 
+
+  </div>
+     <div class="img"> </div>
+     <div class="bas"> 
+       <h5>{{row.produit_details_prix_unitaire}}</h5>
+       <h5> détails</h5> 
+      </div>
+  </div>
+  
+</div>

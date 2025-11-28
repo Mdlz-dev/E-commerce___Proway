@@ -1,0 +1,40 @@
+
+<div class="center"> 
+  <h1>logo</h1>
+   <div *ngIf="this.divloginv==true"> 
+      <div class="txt_field">
+      <input type="text" placeholder="émail"[(ngModel)]="this.user_email" >
+      <label> {{this.label}}</label>
+      </div>
+      <div class="txt_field">
+      <input type="password" placeholder="mot de passe"[(ngModel)]="this.user_password">
+      <label> {{this.label1}}</label>
+      </div>
+      <button (click)="this.login()" > login</button>
+   </div> 
+   <div *ngIf="this.divloginv==false "> 
+         <div class="txt_field">
+         <input type="text" placeholder="émail"[(ngModel)]="this.user_email" >
+         <label> {{this.label}}</label>
+         </div>
+         <div class="txt_field">
+         <input type="password" placeholder="mot de passe"[(ngModel)]="this.user_password">
+         <input type="password" placeholder=" confirmer le mot de passe"[(ngModel)]="this.user_password">
+         <label> {{this.label1}}</label>
+         </div>
+         <div class="txt_field">
+             <select [(ngModel)]="this.user_type">
+                 <option value=0> selectionner un type</option>
+                 <option value=1> vendeur </option>                 
+                 <option value=2> client</option>
+             </select>
+            </div>
+         <button (click)="this.creer_ciompte()" > créer </button>
+         <button> < </button>
+   </div> 
+   <div class="pass"  >mot de passe oublié!</div>   
+
+   <div class="signup_link">
+      rejiognez nous! <a  (click)="this.new_count()">créer un compte </a>
+   </div>
+</div>
